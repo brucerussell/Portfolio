@@ -79,6 +79,66 @@ section h2 {
     max-width: 720px;
 }
 
+.touchpoint-grid {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 2rem;
+}
+
+.touchpoint-card {
+    background: #fff;
+    border: 1px solid #e1e6dd;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.touchpoint-card--cms {
+    background: #e9eee5;
+    border-color: #dfe6d9;
+}
+
+.touchpoint-label {
+    color: #638457;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.9rem;
+    text-transform: uppercase;
+}
+
+.touchpoint-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    margin: 0 0 0.75rem;
+}
+
+.touchpoint-card > p:not(.touchpoint-label) {
+    color: #59615a;
+    margin: 0;
+}
+
+.touchpoint-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+}
+
+.touchpoint-list li {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #dfe6d9;
+    border-radius: 999px;
+    color: #59615a;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    padding: 0.35rem 0.65rem;
+}
+
 .project-grid {
     display: grid;
     gap: 1.2rem;
@@ -344,6 +404,7 @@ footer {
         margin-bottom: 4.5rem;
     }
 
+    .touchpoint-grid,
     .project-grid,
     .focus-list {
         grid-template-columns: 1fr;
@@ -355,6 +416,7 @@ footer {
 }
 
 @media (min-width: 761px) and (max-width: 1000px) {
+    .touchpoint-grid,
     .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
