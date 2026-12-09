@@ -55,6 +55,98 @@ section h2 {
     margin: 0 auto 6rem;
 }
 
+#hero,
+#touchpoint,
+#projects,
+#expertise,
+.about-contact-section {
+    isolation: isolate;
+    position: relative;
+}
+
+#hero::before,
+#touchpoint::before,
+#projects::before,
+#expertise::before,
+.about-contact-section::before {
+    background-repeat: no-repeat;
+    content: "";
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 100vw;
+    z-index: -1;
+}
+
+.about-contact-section {
+    display: grid;
+    gap: 6rem;
+    margin-bottom: 6rem;
+}
+
+.about-contact-section > .content-section {
+    margin: 0 auto;
+    width: 100%;
+}
+
+#hero::before {
+    background-color: #e7f1ea;
+    background-image:
+        linear-gradient(90deg, rgba(247, 248, 244, 0.98) 0%, rgba(247, 248, 244, 0.94) 38%, rgba(247, 248, 244, 0.72) 68%, rgba(247, 248, 244, 0.5) 100%),
+        url("../images/hero-organic-form.jpg");
+    background-position: center, right center;
+    background-size: cover;
+    bottom: 0;
+    top: 0;
+}
+
+#touchpoint::before,
+#projects::before,
+#expertise::before,
+.about-contact-section::before {
+    bottom: -3rem;
+    top: -3rem;
+}
+
+#touchpoint::before {
+    top: 0;
+    background-image:
+        radial-gradient(ellipse at 12% 24%, rgba(76, 158, 183, 0.25), transparent 38%),
+        radial-gradient(ellipse at 91% 76%, rgba(126, 190, 179, 0.26), transparent 36%),
+        linear-gradient(145deg, rgba(231, 243, 244, 0.9), rgba(240, 244, 235, 0.86) 72%);
+    background-position: left top, right bottom, center;
+    background-size: cover;
+}
+
+#projects::before {
+    background-image:
+        radial-gradient(ellipse at 88% 18%, rgba(219, 152, 132, 0.23), transparent 38%),
+        radial-gradient(ellipse at 16% 88%, rgba(232, 194, 143, 0.24), transparent 38%),
+        linear-gradient(145deg, rgba(250, 242, 235, 0.9), rgba(246, 244, 237, 0.84) 66%);
+    background-position: right top, left bottom, center;
+    background-size: cover;
+}
+
+#expertise::before {
+    background-image:
+        radial-gradient(ellipse at 16% 82%, rgba(125, 127, 185, 0.22), transparent 37%),
+        radial-gradient(ellipse at 92% 18%, rgba(123, 184, 176, 0.24), transparent 34%),
+        linear-gradient(135deg, rgba(239, 239, 248, 0.9), rgba(235, 244, 240, 0.84) 72%);
+    background-position: left bottom, right top, center;
+    background-size: cover;
+}
+
+.about-contact-section::before {
+    background-image:
+        radial-gradient(ellipse at 84% 18%, rgba(224, 172, 117, 0.26), transparent 37%),
+        radial-gradient(ellipse at 12% 82%, rgba(153, 190, 150, 0.22), transparent 34%),
+        linear-gradient(135deg, rgba(248, 241, 226, 0.9), rgba(241, 244, 232, 0.86) 72%);
+    background-position: right top, left bottom, center;
+    background-size: cover;
+    bottom: -6rem;
+}
+
 .section-eyebrow {
     color: #638457;
     font-size: 0.76rem;
@@ -245,13 +337,6 @@ section h2 {
     padding: 1rem 0.75rem 1rem 0;
 }
 
-.contact-section {
-    background: #e9eee5;
-    border: 1px solid #dfe6d9;
-    border-radius: 8px;
-    padding: clamp(1.5rem, 4vw, 3rem);
-}
-
 .contact-section > p:not(.section-eyebrow) {
     color: #59615a;
     margin: 0.9rem 0;
@@ -332,7 +417,7 @@ section h2 {
 }
 
 .hero-principle {
-    background: #e9eee5;
+    background: rgba(233, 238, 229, 0.86);
     border: 1px solid #dfe6d9;
     border-radius: 8px;
     padding: clamp(1.5rem, 3vw, 2.4rem);
@@ -392,6 +477,13 @@ footer {
         padding: 5rem 0;
     }
 
+    #hero::before {
+        background-image:
+            linear-gradient(180deg, rgba(247, 248, 244, 0.97) 0%, rgba(247, 248, 244, 0.87) 46%, rgba(247, 248, 244, 0.7) 100%),
+            url("../images/hero-organic-form.jpg");
+        background-position: center, center;
+    }
+
     #hero h2 {
         font-size: clamp(2.8rem, 11vw, 4.4rem);
     }
@@ -402,6 +494,27 @@ footer {
 
     .content-section {
         margin-bottom: 4.5rem;
+    }
+
+    .about-contact-section {
+        gap: 4.5rem;
+        margin-bottom: 4.5rem;
+    }
+
+    #touchpoint::before,
+    #projects::before,
+    #expertise::before,
+    .about-contact-section::before {
+        bottom: -2.25rem;
+        top: -2.25rem;
+    }
+
+    #touchpoint::before {
+        top: 0;
+    }
+
+    .about-contact-section::before {
+        bottom: -4.5rem;
     }
 
     .touchpoint-grid,
