@@ -156,7 +156,8 @@ section h2 {
     text-transform: uppercase;
 }
 
-.content-section > h2 {
+.content-section > h2,
+.touchpoint-intro h2 {
     font-size: clamp(2rem, 4vw, 3rem);
     letter-spacing: -0.045em;
     line-height: 1.15;
@@ -171,11 +172,88 @@ section h2 {
     max-width: 720px;
 }
 
+.touchpoint-intro {
+    position: relative;
+}
+
+.touchpoint-intro-copy {
+    max-width: min(720px, 48%);
+    position: relative;
+    z-index: 1;
+}
+
+.touchpoint-intro .section-intro {
+    margin-bottom: 0;
+}
+
+.touchpoint-app-image {
+    display: block;
+    height: auto;
+    position: absolute;
+    right: min(-2rem, calc((1160px - 100vw) / 2));
+    top: -10rem;
+    width: min(57vw, 48rem);
+    z-index: 0;
+}
+
+.touchpoint-grid {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes touchpoint-image-parallax {
+    from {
+        transform: translateY(1rem);
+    }
+
+    to {
+        transform: translateY(-1rem);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (min-width: 1101px) {
+        .touchpoint-app-image {
+            animation: touchpoint-image-parallax linear both;
+            animation-timeline: view();
+            animation-range: entry 0% exit 100%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .touchpoint-app-image {
+        animation: none;
+    }
+}
+
 .touchpoint-grid {
     display: grid;
     gap: 1.2rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-top: 2rem;
+}
+
+@media (max-width: 1100px) {
+    .touchpoint-intro {
+        display: flow-root;
+    }
+
+    .touchpoint-intro-copy {
+        max-width: none;
+    }
+
+    .touchpoint-app-image {
+        margin: 1.5rem auto -2rem;
+        position: relative;
+        right: auto;
+        top: auto;
+        width: min(100%, 36rem);
+    }
+
+    .touchpoint-grid {
+        margin-top: 0;
+    }
 }
 
 .touchpoint-card {
@@ -263,34 +341,43 @@ section h2 {
     width: 100%;
 }
 
+.project-visual--polling {
+    background: #fff;
+}
+
+.project-visual--polling img {
+    background: #fff;
+    height: 320px;
+    object-fit: contain;
+}
+
+.project-visual--cms img {
+    height: 320px;
+    object-fit: cover;
+    object-position: left center;
+    transform: scale(1.18);
+    transform-origin: left center;
+}
+
 .project-visual figcaption {
+    background: #edf0ea;
     color: #59615a;
     font-size: 0.82rem;
     line-height: 1.5;
     padding: 0.8rem 1rem;
+    position: relative;
+    z-index: 1;
 }
 
-.project-visual--mobile {
+.project-visual--assistant {
     background: #171332;
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
 }
 
-.project-visual--mobile img {
-    height: 220px;
-}
-
-.project-visual--mobile img:first-child {
-    background: #171332;
-    object-fit: contain;
-}
-
-.project-visual--mobile img:nth-child(2) {
-    object-position: center;
-}
-
-.project-visual--mobile figcaption {
-    background: #edf0ea;
-    grid-column: 1 / -1;
+.project-visual--assistant img {
+    background: #eff0f1;
+    height: 320px;
+    object-fit: cover;
+    object-position: center top;
 }
 
 .project-type {
