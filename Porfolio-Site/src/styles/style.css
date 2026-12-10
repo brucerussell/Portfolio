@@ -173,7 +173,7 @@ section h2 {
     font-size: 1.05rem;
     line-height: 1.8;
     margin: 1rem 0 2rem;
-    max-width: 720px;
+    /* max-width: 720px; */
 }
 
 .touchpoint-intro {
@@ -401,7 +401,7 @@ section h2 {
     margin: 0 0 0.9rem;
 }
 
-.project-card > p:not(.project-type) {
+.project-card > p:not(.project-type):not(.project-outcome) {
     color: #59615a;
     margin: 0;
 }
